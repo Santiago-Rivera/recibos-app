@@ -1,0 +1,468 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #f0ede8;
+  --surface: #faf9f7;
+  --surface-2: #f2efea;
+  --border: #ddd8d0;
+  --border-strong: #c5bfb5;
+  --text: #1a1714;
+  --text-secondary: #6b6560;
+  --accent: #1a4a3a;
+  --accent-light: #e8f0ec;
+  --accent-hover: #153d30;
+  --danger: #c0392b;
+  --mono: 'DM Mono', monospace;
+  --sans: 'DM Sans', sans-serif;
+  --radius: 10px;
+  --shadow: 0 2px 12px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.05);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
+}
+
+body {
+  font-family: var(--sans);
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+.app-wrapper {
+  min-height: 100vh;
+  padding: 32px 16px;
+}
+
+/* ---- FORMULARIO ---- */
+.form-container {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.form-header {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.form-header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.03em;
+}
+
+.form-header p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-top: 6px;
+}
+
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.section-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 18px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.field-grid.single {
+  grid-template-columns: 1fr;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field-group label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.field-group input,
+.field-group select {
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--text);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+  width: 100%;
+}
+
+.field-group input:focus,
+.field-group select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(26,74,58,0.1);
+  background: white;
+}
+
+.field-group input::placeholder {
+  color: #aaa9a6;
+}
+
+.btn-generar {
+  width: 100%;
+  padding: 14px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: -0.01em;
+  transition: background 0.15s, transform 0.1s;
+  box-shadow: 0 2px 8px rgba(26,74,58,0.25);
+}
+
+.btn-generar:hover {
+  background: var(--accent-hover);
+}
+
+.btn-generar:active {
+  transform: scale(0.99);
+}
+
+/* ---- RECIBO ---- */
+
+.recibo-page {
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+.recibo-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  justify-content: flex-end;
+}
+
+.btn-volver {
+  padding: 9px 18px;
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn-volver:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.btn-imprimir {
+  padding: 9px 20px;
+  background: var(--accent);
+  border: none;
+  border-radius: 6px;
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: background 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 6px rgba(26,74,58,0.2);
+}
+
+.btn-imprimir:hover {
+  background: var(--accent-hover);
+}
+
+/* ---- EL RECIBO EN SÍ ---- */
+
+.recibo-documento {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 16px;
+  box-shadow: var(--shadow-lg);
+  font-family: var(--sans);
+}
+
+.recibo-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--accent);
+}
+
+.recibo-empresa h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+
+.recibo-empresa p {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-top: 3px;
+}
+
+.recibo-numero-box {
+  text-align: right;
+}
+
+.recibo-numero-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.recibo-numero-valor {
+  font-family: var(--mono);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-light);
+  padding: 3px 10px;
+  border-radius: 4px;
+  margin-top: 3px;
+  display: inline-block;
+}
+
+.recibo-section {
+  margin-bottom: 10px;
+}
+
+.recibo-section-title {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.recibo-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.recibo-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 3px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.8rem;
+}
+
+.recibo-fila:last-child {
+  border-bottom: none;
+}
+
+.recibo-fila .key {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.recibo-fila .value {
+  font-weight: 500;
+  color: var(--text);
+  text-align: right;
+  max-width: 60%;
+}
+
+.recibo-fila.destacado {
+  background: var(--surface-2);
+  margin: 0 -8px;
+  padding: 7px 8px;
+  border-radius: 4px;
+  border-bottom: none;
+  margin-bottom: 3px;
+}
+
+.recibo-fila.destacado .value {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+.recibo-cuentas {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.recibo-cuentas-title {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.recibo-banco {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  padding: 4px 0;
+}
+
+.recibo-banco:not(:last-child) {
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+}
+
+.banco-nombre {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.banco-detalles {
+  text-align: right;
+  color: var(--text-secondary);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+}
+
+.banco-detalles span {
+  display: block;
+}
+
+.recibo-aviso {
+  background: #fff5f5;
+  border: 1px solid #fdc9c5;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.75rem;
+  color: var(--danger);
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.recibo-aviso-negro{
+  background: #fff5f5;
+  border: 1px solid #fdc9c5;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.75rem;
+  color: #000000;
+  font-weight: bold;
+  line-height: 1.4;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.recibo-footer {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-size: 0.75rem;
+}
+
+.firma-box {
+  text-align: center;
+}
+
+.firma-linea {
+  width: 120px;
+  border-bottom: 1px solid var(--border-strong);
+  margin-bottom: 5px;
+  height: 28px;
+}
+
+.firma-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* ---- PRINT ---- */
+@media print {
+  body, .app-wrapper {
+    background: white !important;
+    padding: 0 !important;
+  }
+
+  .recibo-actions {
+    display: none !important;
+  }
+
+  .recibo-page {
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .recibo-documento {
+    border: none;
+    box-shadow: none;
+    padding: 20px;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 540px) {
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recibo-documento {
+    padding: 24px 20px;
+  }
+
+  .recibo-top-bar {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .recibo-numero-box {
+    text-align: left;
+  }
+}
