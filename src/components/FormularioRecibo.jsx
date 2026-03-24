@@ -1,20 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 // Clave para el serial en localStorage
 const SERIAL_KEY = "recibo_serial";
-const INSTANCE_KEY = "app_instance_host";
-
-// Inicializa el localStorage si es una nueva instancia
-function inicializarInstancia() {
-  const hostActual = window.location.hostname;
-  const hostAnterior = localStorage.getItem(INSTANCE_KEY);
-  
-  // Si el hostname cambió (ej: localhost a vercel), resetear todo
-  if (hostAnterior !== hostActual) {
-    localStorage.clear();
-    localStorage.setItem(INSTANCE_KEY, hostActual);
-  }
-}
 
 function obtenerProximoSerial() {
   const actual = parseInt(localStorage.getItem(SERIAL_KEY) || "0", 10);
@@ -48,11 +35,6 @@ const camposIniciales = {
 export default function FormularioRecibo({ onGenerar }) {
   const [campos, setCampos] = useState(camposIniciales);
   const [errores, setErrores] = useState({});
-
-  // Inicializar instancia al montar el componente
-  useEffect(() => {
-    inicializarInstancia();
-  }, []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
