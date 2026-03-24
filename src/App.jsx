@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import FormularioRecibo from "./components/FormularioRecibo";
 import VistaRecibo from "./components/VistaRecibo";
 import "./App.css";
@@ -21,6 +22,7 @@ function App() {
       ) : (
         <VistaRecibo datos={datosRecibo} onVolver={handleVolver} />
       )}
+      <Analytics />
     </div>
   );
 }
